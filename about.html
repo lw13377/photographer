@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Elias Cole Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body>
+
+  <a href="#about-main" class="skip-link">Skip to main content</a>
+
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="index.html" class="nav__logo">EC</a>
+    <ul class="nav__links">
+      <li><a href="index.html#gallery">Work</a></li>
+      <li><a href="about.html" class="nav__link--active">About Me</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="about-main">
+
+    <!-- ABOUT HERO -->
+    <section class="about-hero">
+      <div class="about-hero__grain"></div>
+      <div class="about-hero__content">
+        <p class="about-hero__eyebrow">The Story</p>
+        <h1 class="about-hero__title">Elias Cole</h1>
+        <p class="about-hero__tagline">195 countries. One lifetime.</p>
+      </div>
+    </section>
+
+    <!-- ORIGIN STORY -->
+    <section class="story" id="story">
+      <div class="story__inner">
+        <div class="story__text">
+          <p class="story__label">The Beginning</p>
+          <h2 class="story__title">It started at eleven.</h2>
+          <p class="story__body">
+            My father handed me a disposable camera on a camping trip in the Blue Ridge Mountains.
+            I shot the whole roll in an afternoon — mostly rocks, trees, and one blurry deer.
+            When the prints came back a week later, one of them stopped me cold: the light through
+            the canopy at golden hour, completely accidental, completely perfect.
+          </p>
+          <p class="story__body">
+            I didn't understand then what I'd caught. I just knew I wanted to catch it again.
+            That feeling — of the world handing you a moment you didn't plan for — has driven every
+            trip I've taken since.
+          </p>
+          <p class="story__body">
+            Today, I shoot on every continent. I've hiked into active volcanoes, slept on glacier
+            ice, and waited three days for clouds to clear over a mountain I'd already climbed twice.
+            The camera has changed. The feeling hasn't.
+          </p>
+        </div>
+        <div class="story__image-block">
+          <img
+            src="https://picsum.photos/seed/outdoor-hiking-nature/600/800"
+            alt="Elias Cole in the field"
+            class="story__portrait"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section class="mission">
+      <div class="mission__inner">
+        <p class="mission__label">The Mission</p>
+        <h2 class="mission__title">A photograph<br /><i>from every country.</i></h2>
+        <p class="mission__body">
+          There are 195 countries in the world. My goal is simple: at least one photograph
+          taken on the ground in each of them. Not tourist snapshots — images that show
+          the light, the land, and the moment as it actually is.
+        </p>
+        <p class="mission__body">
+          Some countries take years to access. Some require permits, guides, or months of
+          waiting for the right season. That's the point. The harder the shot, the more
+          it means.
+        </p>
+
+        <!-- PROGRESS TRACKER -->
+        <div class="progress">
+          <div class="progress__header">
+            <span class="progress__count">42 <span class="progress__of">/ 195</span></span>
+            <span class="progress__label">countries photographed</span>
+          </div>
+          <div class="progress__bar-wrap" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="195" aria-label="42 of 195 countries photographed">
+            <div class="progress__bar" style="width: 21.5%"></div>
+          </div>
+          <p class="progress__sub">153 countries still to go. The journey continues.</p>
+        </div>
+
+        <!-- CONTINENT STAMPS -->
+        <div class="continents">
+          <div class="continent continent--done">
+            <span class="continent__count">12</span>
+            <span class="continent__name">Europe</span>
+          </div>
+          <div class="continent continent--done">
+            <span class="continent__count">8</span>
+            <span class="continent__name">Asia</span>
+          </div>
+          <div class="continent continent--done">
+            <span class="continent__count">7</span>
+            <span class="continent__name">Americas</span>
+          </div>
+          <div class="continent continent--done">
+            <span class="continent__count">6</span>
+            <span class="continent__name">Africa</span>
+          </div>
+          <div class="continent continent--done">
+            <span class="continent__count">5</span>
+            <span class="continent__name">Oceania</span>
+          </div>
+          <div class="continent continent--partial">
+            <span class="continent__count">4</span>
+            <span class="continent__name">Middle East</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACK TO PORTFOLIO -->
+    <section class="back-link-section">
+      <a href="index.html" class="back-link">&#8592; View the Portfolio</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Elias Cole. All rights reserved.</p>
+  </footer>
+
+  <script src="js/about.js"></script>
+</body>
+</html>

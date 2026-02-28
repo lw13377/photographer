@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elias Cole — Landscape Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="#hero" class="nav__logo">EC</a>
+    <ul class="nav__links">
+      <li><a href="#gallery">Work</a></li>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__grain"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Landscape & Nature</p>
+      <h1 class="hero__title">Elias Cole</h1>
+      <p class="hero__tagline">Capturing the Wild</p>
+      <p class="hero__animated-text">Turning fleeting moments into timeless stories.</p>
+      <a href="#gallery" class="hero__cta">View Work</a>
+    </div>
+    <div class="hero__scroll-hint">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="gallery-section__header">
+      <h2 class="gallery-section__title">Selected Work</h2>
+      <p class="gallery-section__sub" id="galleryHint">Drag or scroll to explore</p>
+    </div>
+    <div class="gallery" id="galleryTrack" aria-describedby="galleryHint">
+      <div class="gallery__track" id="galleryInner">
+        <!-- JS will inject cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about__color-block"></div>
+    <div class="about__content">
+      <p class="about__label">About</p>
+      <h2 class="about__title">Finding stillness<br /><i>in the wilderness</i></h2>
+      <p class="about__bio">
+        Based between the mountains and the sea, Elias Cole has spent over a decade
+        chasing light across remote landscapes. His work explores the tension between
+        permanence and transience — the moment a storm breaks, a fog lifts, or golden
+        hour ignites a hillside.
+      </p>
+      <p class="about__bio">
+        Available for editorial commissions, fine art prints, and licensing.
+      </p>
+      <a href="#contact" class="about__cta">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+      <p class="contact__label">Contact</p>
+      <h2 class="contact__title">Let's work together</h2>
+      <form class="contact__form" id="contactForm">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <button type="submit" class="contact__submit">Send Message</button>
+      </form>
+      <div class="contact__socials">
+        <a href="javascript:void(0)">Instagram</a>
+        <a href="javascript:void(0)">Behance</a>
+        <a href="javascript:void(0)">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo detail" hidden>
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__inner">
+      <button class="lightbox__close" id="lightboxClose" aria-label="Close photo detail">&#10005;</button>
+      <div class="lightbox__image-wrap">
+        <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox__info">
+        <h2 class="lightbox__title" id="lightboxTitle"></h2>
+        <p class="lightbox__location" id="lightboxLocation"></p>
+        <p class="lightbox__date" id="lightboxDate"></p>
+        <p class="lightbox__desc" id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Elias Cole. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

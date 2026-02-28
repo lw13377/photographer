@@ -1,0 +1,331 @@
+/* =========================================
+   ABOUT HERO
+   ========================================= */
+.about-hero {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+              url('https://picsum.photos/seed/mountain-valley-green/1920/800') center/cover no-repeat;
+}
+
+.about-hero__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.about-hero__content {
+  text-align: center;
+  z-index: 1;
+  padding: 0 2rem;
+}
+
+.about-hero__eyebrow {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s var(--transition) 0.3s forwards;
+}
+
+.about-hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.8rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.9s var(--transition) 0.5s forwards;
+}
+
+.about-hero__tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--text-muted);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s var(--transition) 0.7s forwards;
+}
+
+/* =========================================
+   STORY SECTION
+   ========================================= */
+.story {
+  padding: 7rem 3rem;
+}
+
+.story__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 5rem;
+  align-items: start;
+}
+
+.story__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.story__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+.story__body {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+  max-width: 60ch;
+}
+
+.story__portrait {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 2px;
+  filter: grayscale(20%);
+}
+
+/* =========================================
+   MISSION SECTION
+   ========================================= */
+.mission {
+  background: var(--bg-card);
+  padding: 7rem 3rem;
+}
+
+.mission__inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.mission__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.mission__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.25;
+  margin-bottom: 2rem;
+}
+
+.mission__title i {
+  color: var(--accent);
+}
+
+.mission__body {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+  max-width: 60ch;
+}
+
+/* =========================================
+   PROGRESS TRACKER
+   ========================================= */
+.progress {
+  margin-top: 3rem;
+  padding: 2.5rem;
+  background: rgba(26,31,27,0.6);
+  border: 1px solid rgba(196,163,90,0.15);
+}
+
+.progress__header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.progress__count {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.progress__of {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.progress__label {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.progress__bar-wrap {
+  height: 3px;
+  background: rgba(196,163,90,0.15);
+  margin-bottom: 0.8rem;
+}
+
+.progress__bar {
+  height: 100%;
+  background: var(--accent);
+  transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.progress__sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   CONTINENT STAMPS
+   ========================================= */
+.continents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.continent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  border: 1px solid;
+  gap: 0.3rem;
+}
+
+.continent--done {
+  border-color: var(--accent);
+  background: rgba(196,163,90,0.08);
+}
+
+.continent--partial {
+  border-color: rgba(196,163,90,0.3);
+}
+
+.continent__count {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.continent__name {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* =========================================
+   BACK LINK
+   ========================================= */
+.back-link-section {
+  padding: 5rem 3rem;
+  text-align: center;
+}
+
+.back-link {
+  display: inline-block;
+  padding: 1rem 3rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: background var(--transition), color var(--transition);
+}
+
+.back-link:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* =========================================
+   NAV ACTIVE STATE
+   ========================================= */
+.nav__link--active {
+  color: var(--text) !important;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+  .story {
+    padding: 4rem 1.5rem;
+  }
+
+  .story__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .story__portrait {
+    aspect-ratio: 4/3;
+  }
+
+  .mission {
+    padding: 4rem 1.5rem;
+  }
+
+  .continents {
+    gap: 0.75rem;
+  }
+
+  .continent {
+    width: 90px;
+    height: 90px;
+  }
+
+  .back-link-section {
+    padding: 3rem 1.5rem;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__eyebrow,
+  .about-hero__title,
+  .about-hero__tagline {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
