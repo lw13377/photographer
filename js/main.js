@@ -258,6 +258,75 @@ const revealObserver = new IntersectionObserver((entries) => {
 revealEls.forEach(el => revealObserver.observe(el));
 
 // =========================================
+// HERO SCROLL FADE — PRESENTATION STYLE
+// =========================================
+const heroContent = document.querySelector('.hero__content');
+const statementLines = document.querySelectorAll('.statement__line');
+const statementBorder = document.querySelector('.statement__border');
+const heroEls = document.querySelectorAll('.hero__eyebrow, .hero__tagline, .hero__animated-text, .hero__cta');
+
+function handleHeroScroll() {
+  const scrollY = window.scrollY;
+  const vh = window.innerHeight;
+  const fadeStart = vh * 0.05;
+  const fadeEnd = vh * 0.55;
+
+  if (scrollY <= fadeStart) {
+    // Fully visible
+    statementBorder.style.cssText = '';
+    statementLines.forEach(line => { line.style.cssText = ''; });
+    heroEls.forEach(el => { el.style.cssText = ''; });
+    return;
+  }
+
+  if (scrollY >= fadeEnd) {
+    // Fully gone
+    heroContent.style.opacity = '0';
+    heroContent.style.pointerEvents = 'none';
+    return;
+  }
+
+  heroContent.style.opacity = '';
+  heroContent.style.pointerEvents = '';
+
+  const rawProgress = (scrollY - fadeStart) / (fadeEnd - fadeStart);
+  const progress = Math.min(1, Math.max(0, rawProgress));
+
+  // Each statement line fades out in sequence
+  statementLines.forEach((line, i) => {
+    const lineStart = i * 0.2;
+    const lineEnd = lineStart + 0.4;
+    const lineProgress = Math.min(1, Math.max(0, (progress - lineStart) / (lineEnd - lineStart)));
+
+    const opacity = 1 - lineProgress;
+    const scale = 1 + lineProgress * 0.15;
+    const blur = lineProgress * 8;
+    const yShift = -lineProgress * 30;
+
+    line.style.opacity = opacity;
+    line.style.transform = `translateY(${yShift}px) scale(${scale})`;
+    line.style.filter = `blur(${blur}px)`;
+  });
+
+  // Border fades with the last line
+  const borderProgress = Math.min(1, Math.max(0, (progress - 0.3) / 0.4));
+  statementBorder.style.opacity = 1 - borderProgress;
+  statementBorder.style.borderColor = `rgba(196, 163, 90, ${0.18 * (1 - borderProgress)})`;
+
+  // Below-statement hero elements fade out after the lines
+  const heroFadeProgress = Math.min(1, Math.max(0, (progress - 0.5) / 0.5));
+  heroEls.forEach((el, i) => {
+    const elDelay = i * 0.08;
+    const elProgress = Math.min(1, Math.max(0, (heroFadeProgress - elDelay) / (1 - elDelay)));
+    el.style.opacity = 1 - elProgress;
+    el.style.transform = `translateY(${-elProgress * 20}px)`;
+    el.style.filter = `blur(${elProgress * 4}px)`;
+  });
+}
+
+window.addEventListener('scroll', handleHeroScroll, { passive: true });
+
+// =========================================
 // NAV — SCROLL BEHAVIOR
 // =========================================
 const nav = document.getElementById('nav');
